@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Lisboa — Summer 2027</title>
+<meta name="description" content="Linen and silk for long summer days, made in Portugal. Walk through the Summer 2027 collection from morning to night.">
+<meta name="shot-bg" content="#e6edf0">
+<meta name="video-hold" content="110">
+<meta name="video-move" content="640">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#e6edf0; --shell:#f7f8f6; --ink:#1f2a30; --sea:#123a4a; --tile:#2b5bb0; --mute:rgba(31,42,48,.76); --line:rgba(31,42,48,.14);
+  --tide:#e6edf0;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --pad:clamp(20px,3.4vw,52px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--tide);transition:background-color .6s ease}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block}
+:focus-visible{outline:2px solid var(--tile);outline-offset:3px;border-radius:2px}
+.num{font-variant-numeric:tabular-nums}
+.display{font-family:Italiana,serif;font-weight:400}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--pad);color:var(--ink);transition:color .3s ease}
+.top.on-film{color:#fff}
+.brand{font-family:Italiana,serif;font-size:30px;line-height:1;letter-spacing:.02em}
+.brand small{font-family:Jost,sans-serif;font-size:12.5px;letter-spacing:.04em;margin-left:8px;opacity:.75}
+.menu{display:flex;align-items:center;gap:28px;font-size:15px}
+.menu a{opacity:.85;transition:opacity .2s ease}
+@media (hover:hover) and (pointer:fine){.menu a:hover{opacity:1}}
+.bag{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid currentColor;font-weight:500}
+.bag b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:currentColor;font-size:13px}
+.bag b span{color:var(--tide);filter:invert(0)}
+.top.on-film .bag b span{color:#1f2a30}
+.bag.bump b{animation:bump .4s var(--ease-out)}
+@keyframes bump{40%{transform:scale(1.3)}}
+
+/* hero */
+.hero-scroll{position:relative;height:460svh;background:var(--tide)}
+.hero{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:var(--tide)}
+.hero video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%;will-change:transform,opacity}
+.hero-ui{position:absolute;inset:0;z-index:2;transform-origin:0 0;will-change:transform,opacity}
+.after{position:absolute;inset:0;z-index:0;display:grid;place-items:center;padding:0 var(--pad);color:var(--ink);text-align:center;opacity:0}
+.hero .after p{font-family:Italiana,serif;font-size:clamp(40px,6vw,96px);line-height:1.1;max-width:16ch;color:var(--ink)}
+.hero .after span{display:block;margin-top:22px;font-family:Jost,sans-serif;font-size:16px;color:var(--mute)}
+.mini{position:absolute;inset:0;background:#e6edf0;color:var(--ink);opacity:0;overflow:hidden}
+.mini img{position:absolute;left:52%;bottom:4%;height:90%;translate:-50% 0;mix-blend-mode:multiply}
+.mini b{position:absolute;right:6%;top:9%;font-family:Italiana,serif;font-weight:400;font-size:clamp(80px,14vw,240px);line-height:.8}
+.mini span{position:absolute;right:6%;top:calc(9% + clamp(80px,14vw,240px));font-family:Italiana,serif;font-size:clamp(28px,3.4vw,56px)}
+.mini i{position:absolute;left:6%;top:12%;font-style:normal;font-size:clamp(18px,1.6vw,26px);line-height:1.4}
+.cue{position:absolute;z-index:3;left:50%;bottom:22px;translate:-50% 0;font-size:14px;color:#fff;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.cue.on{opacity:.95;visibility:visible}
+@media (max-width:899px){.cue{bottom:auto;top:84px;white-space:nowrap}}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.35),rgba(20,24,28,0) 30%,rgba(20,24,28,0) 55%,rgba(20,24,28,.55));pointer-events:none}
+.hero-in{position:absolute;inset:auto var(--pad) clamp(28px,6vh,60px);z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34ch);gap:40px;align-items:end}
+.hero h1{font-family:Italiana,serif;font-weight:400;font-size:clamp(68px,12.5vw,220px);line-height:.86;letter-spacing:-.01em}
+.hero p{font-size:18px;line-height:1.55;color:rgba(255,255,255,.92)}
+.hero .go{display:inline-flex;align-items:center;margin-top:18px;height:46px;padding:0 24px;border-radius:999px;background:#fff;color:var(--ink);font-weight:500;transition:transform .16s var(--ease-out)}
+.hero .go:active{transform:scale(.97)}
+
+/* runway */
+.runway{position:relative;scroll-snap-align:start}
+.stage{position:relative;height:max(100svh,700px);overflow:hidden;touch-action:pan-y;user-select:none}
+.models{cursor:grab}
+.models img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.model{pointer-events:auto}
+.stage.drag,.stage.drag *{cursor:grabbing!important}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.35));pointer-events:none}
+.horizon{position:absolute;left:0;right:0;top:66%;height:1px;background:var(--line)}
+.models{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 40%;background:var(--tide)}
+.model{position:absolute;left:54%;bottom:6%;height:84%;aspect-ratio:768/1344;translate:-50% 0;transform-origin:50% 100%;will-change:transform,opacity,filter;mix-blend-mode:multiply}
+.model img{width:100%;height:100%;object-fit:contain}
+.shadow{position:absolute;left:54%;bottom:5.4%;width:14%;height:2.6%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(31,42,48,.22),rgba(31,42,48,0));pointer-events:none}
+.look{position:absolute;z-index:3;right:var(--pad);top:96px;width:min(360px,30vw);text-align:right}
+.look p{margin-left:auto}
+.look .season{font-size:15px;color:var(--mute)}
+.look .no{display:block;margin-top:10px;font-family:Italiana,serif;font-size:clamp(84px,9vw,150px);line-height:.85}
+.look h2{margin-top:16px;font-family:Italiana,serif;font-weight:400;font-size:clamp(30px,2.6vw,42px);line-height:1.05}
+.look .when{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
+.look p{margin-top:14px;font-size:16px;color:rgba(31,42,48,.82);max-width:34ch}
+.swap{transition:opacity .22s ease,transform .3s var(--ease-out)}
+.swap.out{opacity:0;transform:translateY(8px)}
+.shop{position:absolute;z-index:3;left:var(--pad);top:84px;bottom:84px;width:min(300px,24vw);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:grid;gap:10px;align-content:start;padding:4px 2px 40vh;-webkit-mask-image:linear-gradient(180deg,transparent,#000 4%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 4%,#000 88%,transparent);cursor:auto}
+.shop::-webkit-scrollbar{display:none}
+.grp{display:grid;gap:8px;padding-top:6px}
+.grp>span{font-size:13px;color:var(--mute);padding-left:2px}
+.card{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);background:var(--shell);border-radius:4px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(31,42,48,.5);opacity:.55;transition:opacity .3s ease,box-shadow .3s ease;text-align:left}
+.grp.cur .card{opacity:1;box-shadow:0 18px 40px -22px rgba(31,42,48,.55)}
+@media (hover:hover) and (pointer:fine){.card:hover{opacity:1}}
+.card .pick{position:absolute;inset:0;z-index:1}
+.card figure{position:relative;height:118px;background:#fff}
+.card figure img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.card .meta{padding:12px 12px 10px;display:grid;gap:6px;align-content:space-between}
+.card .row1{display:grid;gap:2px;font-size:14.5px;line-height:1.3}
+.card .row1 b{font-weight:500}
+.sizes{position:relative;z-index:2;display:flex;gap:3px}
+.sizes button{min-width:30px;height:26px;border-radius:3px;border:1px solid var(--line);font-size:12.5px;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.sizes button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--shell)}
+.add{position:relative;z-index:2;height:32px;border-radius:999px;background:var(--ink);color:var(--shell);font-weight:500;font-size:13.5px;transition:transform .16s var(--ease-out),background-color .2s ease}
+.add:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.add:hover{background:var(--tile)}.sizes button:not([aria-pressed="true"]):hover{border-color:var(--ink)}}
+.hint{position:absolute;z-index:3;right:var(--pad);bottom:74px;font-size:14px;color:var(--mute)}
+.ticks{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:30px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.ticks button{display:grid;gap:8px;text-align:left;font-size:12.5px;color:var(--mute)}
+.ticks button i{height:2px;background:var(--line);position:relative;overflow:hidden}
+.ticks button i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--f,0));transform-origin:left}
+.ticks button.cur{color:var(--ink)}
+
+/* one day in Lisbon */
+.day{position:relative;z-index:2}
+.day-pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--dayc,#e6edf0);transition:none}
+.clock{position:absolute;z-index:3;left:0;top:0;bottom:0;width:calc(var(--pad) + min(330px,26vw) + 2vw);padding:96px 2vw 44px var(--pad);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:var(--dayc,#e6edf0)}
+.clock::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:5vw;background:linear-gradient(90deg,var(--dayc,#e6edf0),transparent)}
+.clock h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1.05}
+.clock .t{font-family:Italiana,serif;font-size:clamp(84px,10vw,170px);line-height:.85;letter-spacing:-.01em}
+.clock .pl{margin-top:10px;font-size:17px;color:var(--mute)}
+.clock .bar{height:2px;background:rgba(31,42,48,.14);margin-top:22px;overflow:hidden}
+.clock .bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--dp,0))}
+.track{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:clamp(28px,4vw,70px);padding:0 12vw 0 calc(var(--pad) + min(330px,26vw) + 6vw);will-change:transform}
+.shot{position:relative;flex:none;margin:0;cursor:pointer}
+.shot.p{height:72svh;aspect-ratio:768/1344}
+.shot.l{height:50svh;aspect-ratio:1344/768}
+.shot.up{align-self:flex-start;margin-top:12svh}
+.shot.dn{align-self:flex-end;margin-bottom:10svh}
+.shot .ph{position:absolute;inset:0;overflow:hidden;border-radius:3px;background:#cfd6d8}
+.shot img{position:absolute;top:0;left:-9%;width:118%;height:100%;object-fit:cover;will-change:transform}
+.shot figcaption{position:absolute;left:0;top:calc(100% + 10px);display:flex;gap:12px;font-size:14.5px;white-space:nowrap}
+.shot.dn figcaption{top:auto;bottom:calc(100% + 10px)}
+.shot figcaption b{font-weight:500}
+.shot figcaption span{color:var(--mute)}
+.shot .ph::after{content:"See the look";position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:rgba(250,250,248,.92);color:var(--ink);font-size:13.5px;font-weight:500;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.shot:hover .ph::after{opacity:1;transform:none}}
+.shot:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+
+/* atelier */
+.atelier{position:relative;z-index:2;background:#eef1f3;padding:clamp(84px,10vw,140px) var(--pad);scroll-snap-align:start}
+.at-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.atelier h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(46px,6vw,100px);line-height:.95}
+.at-head p{color:var(--mute);max-width:44ch}
+.cloth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:60px}
+.cloth>div:nth-child(2){margin-top:clamp(0px,6vw,90px)}
+.cloth figure{margin:0;aspect-ratio:896/1152;overflow:hidden;border-radius:3px;background:#d8dcdc}
+.cloth figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cloth>div:hover figure img{transform:scale(1.05)}}
+.cloth h3{margin-top:18px;font-family:Italiana,serif;font-weight:400;font-size:30px;line-height:1.1}
+.cloth p{margin-top:6px;color:var(--mute);font-size:16px;max-width:36ch}
+
+footer{position:relative;z-index:2;background:var(--sea);color:rgba(250,246,239,.78);padding:56px var(--pad) 40px;font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot .brand{color:var(--shell)}
+.foot p{max-width:52ch}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;translate:-50% 0;background:var(--ink);color:var(--shell);padding:14px 20px;border-radius:4px;font-size:15px;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .25s var(--ease-out);pointer-events:none;max-width:calc(100% - 40px)}
+.toast.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .menu a{display:none}
+  .hero-in{grid-template-columns:1fr;gap:16px}
+  .look{top:76px;width:auto;left:var(--pad);right:var(--pad)}
+  .look .no{font-size:64px;display:inline-block;margin-top:4px}
+  .look h2{font-size:26px;margin-top:4px}
+  .look p{display:none}
+  .model{height:50%;bottom:26%}
+  .shadow{bottom:24.4%;width:24%}
+  .horizon{top:72%}
+  .shop{top:auto;bottom:52px;left:0;right:0;width:auto;height:150px;padding:0 var(--pad);display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-mask-image:none;mask-image:none;align-items:stretch}
+  .grp{display:flex;gap:8px;padding:0}
+  .grp>span{display:none}
+  .card{width:230px;flex:none;grid-template-columns:76px minmax(0,1fr)}
+  .card figure{height:auto}
+  .sizes{display:none}
+  .hint{display:none}
+  .ticks{bottom:20px;grid-template-columns:repeat(8,1fr);gap:4px}
+  .ticks button span{display:none}
+  .at-head,.cloth{grid-template-columns:1fr}
+  .cloth>div:nth-child(2){margin-top:0}
+  .clock{top:0;bottom:auto;width:auto;right:0;padding:76px var(--pad) 14px}
+  .clock::after{top:100%;left:0;right:0;width:auto;height:28px;bottom:auto;background:linear-gradient(180deg,var(--dayc,#e6edf0),transparent)}
+  .clock h2{font-size:28px}
+  .clock .t{font-size:72px;margin-top:6px}
+  .clock .bar{display:none}
+  .track{padding:22svh 20vw 0 var(--pad);gap:26px}
+  .shot.p{height:52svh}
+  .shot.l{height:32svh}
+  .shot.up,.shot.dn{align-self:center;margin:0}
+  .shot.dn figcaption{top:calc(100% + 10px);bottom:auto}
+}
+@media (prefers-reduced-motion:reduce){body{transition:none}.swap.out{transform:none}.bag.bump b{animation:none}}
+</style>
+</head>
+<body>
+<header class="top on-film" id="top">
+  <a class="brand" href="#">Maré<small>Lisboa</small></a>
+  <nav class="menu"><a href="#runway">Summer 2027</a><a href="#day">Lookbook</a><a href="#atelier">Atelier</a><button class="bag" id="bag" aria-live="polite">Bag <b><span id="bagn">0</span></b></button></nav>
+</header>
+
+<div class="hero-scroll" id="hs">
+<section class="hero" data-shot="hero">
+  <div class="after" id="after" aria-hidden="true"><p>Eight looks, one long day by the Atlantic<span>Keep scrolling to the runway</span></p></div>
+  <video id="hv" src="video/hero-scrub.mp4" poster="video/hero-poster.jpg" autoplay muted playsinline preload="auto" aria-label="A model in a sea-blue silk dress walks along a stone jetty, takes the screen in her hands and passes it to a second model in terracotta crochet"></video>
+  <div class="hero-ui" id="hui"><div class="scrim"></div>
+  <div class="mini" id="mini" aria-hidden="true"><i>Look 01<br>Linen shirt dress, €185</i><b class="num">01</b><span>Morning in Alfama</span><img src="img/l1.jpg" alt=""></div>
+  <div class="hero-in">
+    <h1>Dressed for the tide</h1>
+    <div><p>Summer 2027 in linen, silk and hand-made crochet, cut and sewn in Portugal. Eight looks, one long day by the Atlantic, from morning in Alfama to night by the Tejo.</p><a class="go" href="#runway">Walk the collection</a></div>
+  </div>
+  </div>
+  <span class="cue" id="cue">Scroll, and she hands you the screen</span>
+</section>
+</div>
+
+<section class="runway" id="runway" aria-label="Summer 2027 collection, eight looks">
+  <div class="stage" id="stage" data-shot="section" tabindex="0" aria-label="Runway. Use left and right arrow keys to change the look.">
+    <div class="models" id="models"><div class="horizon"></div><div class="floor"></div><div class="shadow" id="shadow"></div></div>
+    <div class="look"><span class="season">Summer 2027</span>
+      <div class="swap" id="lk"><span class="no num" id="lk-no">01</span><h2 id="lk-name">Morning in Alfama</h2><span class="when" id="lk-when">08:10, Alfama</span><p id="lk-text">A loose linen shirt dress for steep streets and the first coffee.</p></div>
+    </div>
+    <aside class="shop" id="shop" aria-label="All pieces in the collection"></aside>
+    <span class="hint">Pick a piece, drag, or use the arrow keys to walk the line.</span>
+    <nav class="ticks" id="ticks" aria-label="Looks"></nav>
+  </div>
+  </section>
+
+<section class="day" id="day" aria-label="One day in Lisbon, a lookbook">
+  <div class="day-pin">
+    <div class="clock"><h2>One day in Lisbon</h2><div><div class="t num" id="dt">08:10</div><div class="pl" id="dp">Alfama</div><div class="bar"><i></i></div></div></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier" data-shot="detail">
+  <div class="at-head"><h2>Three fabrics, all from Portugal</h2><p>We work with mills and makers within a day's drive of Lisbon, and we cut in small runs so nothing sits in a warehouse. Every piece has the name of the person who sewed it inside.</p></div>
+  <div class="cloth">
+    <div><figure><img src="img/a2.jpg" alt="Bolts of undyed linen on wooden shelves in a mill" loading="lazy"></figure><h3>Linen from Guimarães</h3><p>Washed twice so it is soft from the first day and creases the way linen should.</p></div>
+    <div><figure><img src="img/a3.jpg" alt="Silk lifted out of a sea-blue dye bath" loading="lazy"></figure><h3>Silk, dyed in Porto</h3><p>Sand-washed silk in the colours of the coast at noon, at dusk and at night.</p></div>
+    <div><figure><img src="img/a1.jpg" alt="Hands crocheting terracotta cotton with a wooden hook" loading="lazy"></figure><h3>Crochet from Alentejo</h3><p>Every top and skirt is crocheted by hand by a group of eleven women in Évora.</p></div>
+  </div>
+</section>
+
+<footer><div class="foot"><span class="brand">Maré<small>Lisboa</small></span><p>Maré means tide in Portuguese. Maré Lisboa is a concept project and a fictional brand. Film and photos were generated with AI.</p></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const root = document.documentElement;
+const cap = () => root.classList.contains('is-capture');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const driven = navigator.webdriver;
+
+const LOOKS = [
+  { name: 'Morning in Alfama', when: '08:10, Alfama', text: 'A loose linen shirt dress for steep streets and the first coffee.', tide: '#e6edf0', items: [['p1', 'Linen shirt dress', 185], ['p2', 'Leather sandals', 120]] },
+  { name: 'Café at Príncipe Real', when: '10:30, Príncipe Real', text: 'A boxy jacket and wide trousers in undyed linen, over a silk camisole.', tide: '#efe9df', items: [['p3', 'Cropped linen jacket', 240], ['p4', 'Wide-leg linen trousers', 190]] },
+  { name: 'Noon at Cascais', when: '12:15, Cascais', text: 'Sand-washed silk the colour of the water off the rocks.', tide: '#d9eaec', items: [['p5', 'Silk slip dress', 260], ['p6', 'Straw tote', 95]] },
+  { name: 'Lunch in Comporta', when: '14:00, Comporta', text: 'Hand-crocheted in Évora, light enough for the hottest hour.', tide: '#f0e0cb', items: [['p7', 'Crochet top', 140], ['p8', 'Crochet midi skirt', 165]] },
+  { name: 'Ferry to Cacilhas', when: '15:40, on the Tejo', text: 'A striped cotton shirt and linen shorts for the wind on deck.', tide: '#dae2ea', items: [['p9', 'Striped cotton shirt', 120], ['p10', 'Linen shorts', 110]] },
+  { name: 'Garden at Sintra', when: '17:20, Sintra', text: 'An olive linen jumpsuit for the walk up through the gardens.', tide: '#dfe5d2', items: [['p11', 'Linen jumpsuit', 230], ['p12', 'Gold hoops', 75]] },
+  { name: 'Golden hour, Belém', when: '19:05, Belém', text: 'A pleated skirt in late-sun yellow with a fine knit tank.', tide: '#f6d6c0', items: [['p13', 'Pleated midi skirt', 175], ['p14', 'Knitted tank', 90]] },
+  { name: 'Night by the Tejo', when: '21:30, Cais do Sodré', text: 'Ivory satin with an open back, for dinner by the river.', tide: '#d0d5e8', items: [['p15', 'Satin evening dress', 340], ['p16', 'Pearl leather clutch', 150]] },
+];
+const N = LOOKS.length;
+const pad2 = n => String(n).padStart(2, '0');
+
+// models
+const box = $('models');
+const MODELS = LOOKS.map((l, i) => { const d = document.createElement('div'); d.className = 'model'; d.innerHTML = `<img draggable="false" src="img/l${i + 1}.jpg" alt="Look ${i + 1}, ${l.name}" ${i > 2 ? 'loading="lazy"' : ''}>`; box.appendChild(d); return d; });
+// ticks
+$('ticks').innerHTML = LOOKS.map((l, i) => `<button data-i="${i}" aria-label="Look ${i + 1}, ${l.name}"><i></i><span>${pad2(i + 1)}</span></button>`).join('');
+const TICKS = [...$('ticks').children];
+
+// shop
+const sizes = {};
+let bag = 0;
+const shop = $('shop');
+function renderShop() {
+  shop.innerHTML = LOOKS.map((l, i) => `<div class="grp" data-i="${i}"><span>Look ${pad2(i + 1)}, ${l.name}</span>${l.items.map(([img, name, price]) => { const sz = sizes[img] || 'M'; return `<article class="card"><button class="pick" data-i="${i}" aria-label="Show look ${i + 1} with ${name}"></button><figure><img src="img/${img}.jpg" alt="${name}" loading="lazy"></figure><div class="meta"><div class="row1"><span>${name}</span><b class="num">€${price}</b></div><div class="sizes" role="group" aria-label="Size for ${name}">${['XS', 'S', 'M', 'L'].map(z => `<button data-img="${img}" data-z="${z}" aria-pressed="${z === sz}">${z}</button>`).join('')}</div><button class="add" data-img="${img}" data-name="${name}">Add to bag</button></div></article>`; }).join('')}</div>`).join('');
+}
+renderShop();
+const GRPS = [...shop.querySelectorAll('.grp')];
+const toast = $('toast'); let tt;
+shop.addEventListener('click', e => {
+  const z = e.target.closest('.sizes button');
+  if (z) { sizes[z.dataset.img] = z.dataset.z; z.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === z)); return; }
+  const pk = e.target.closest('.pick'); if (pk) { go(+pk.dataset.i, true); return; }
+  const a = e.target.closest('.add'); if (!a) return;
+  bag++; $('bagn').textContent = bag; const bb = $('bag'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+  toast.textContent = `Added ${a.dataset.name}, size ${sizes[a.dataset.img] || 'M'}, to your bag. This is a concept shop, so nothing will be charged.`;
+  toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3000);
+});
+$('bag').addEventListener('click', () => { toast.textContent = bag ? `${bag} ${bag === 1 ? 'piece' : 'pieces'} in your bag. Checkout is off in this concept.` : 'Your bag is empty. Add a piece from any look.'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2600); });
+
+// look text
+let cur = -1, fromList = false;
+function setLook(i, quiet) {
+  if (i === cur) return;
+  const apply = () => { const l = LOOKS[i]; $('lk-no').textContent = pad2(i + 1); $('lk-name').textContent = l.name; $('lk-when').textContent = l.when; $('lk-text').textContent = l.text; };
+  TICKS.forEach((t, k) => t.classList.toggle('cur', k === i));
+  GRPS.forEach((g, k) => g.classList.toggle('cur', k === i));
+  if (quiet || cur < 0 || reduce) { cur = i; apply(); return; }
+  cur = i; $('lk').classList.add('out');
+  setTimeout(() => { apply(); $('lk').classList.remove('out'); }, 200);
+}
+setLook(0, true);
+
+// tide colour
+const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+const TIDES = LOOKS.map(l => hex(l.tide));
+const tideAt = f => { const i = Math.floor(clamp(f, 0, N - 1)), t = clamp(f - i), a = TIDES[i], b = TIDES[Math.min(N - 1, i + 1)]; return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], t))).join(',')})`; };
+
+// runway: the line walks sideways to the chosen look
+const runway = $('runway'), stage = $('stage'), top = $('top'), shadow = $('shadow'), hero = document.querySelector('.hero');
+let target = 0, fSm = 0, walk = 0, synced = 0, overShop = false;
+shop.addEventListener('pointerenter', () => overShop = true); shop.addEventListener('pointerleave', () => overShop = false);
+function go(i, list) { target = clamp(Math.round(i), 0, N - 1); fromList = !!list; }
+TICKS.forEach((t, i) => t.addEventListener('click', () => go(i)));
+MODELS.forEach((m, i) => m.addEventListener('click', () => { if (!moved) go(i); }));
+let dragging = false, sx = 0, sTarget = 0, moved = false;
+stage.addEventListener('pointerdown', e => { if (!e.target.closest('.models')) return; e.preventDefault(); dragging = true; moved = false; sx = e.clientX; sTarget = target; stage.classList.add('drag'); });
+addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true; target = clamp(sTarget - dx / (innerWidth < 900 ? 140 : 260), 0, N - 1); fromList = false; });
+addEventListener('pointercancel', () => { if (dragging) { dragging = false; stage.classList.remove('drag'); go(target); } });
+addEventListener('pointerup', () => { if (!dragging) return; dragging = false; stage.classList.remove('drag'); go(target); setTimeout(() => moved = false, 0); });
+stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.target.closest('.shop')) { e.preventDefault(); target = clamp(target + e.deltaX / 400, 0, N - 1); clearTimeout(wt); wt = setTimeout(() => go(target), 140); } }, { passive: false });
+let wt;
+stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(Math.round(target) + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(Math.round(target) - 1); e.preventDefault(); } });
+const heroIn = document.querySelector('.hero-in');
+const v = $('hv'), hs = $('hs'), hui = $('hui'), mini = $('mini'), after = $('after'), cue = $('cue');
+if (driven) v.pause();
+if (reduce && !driven) { v.removeAttribute('autoplay'); v.pause(); }
+// inner corners of the frame she holds, tracked from the film (1280x720): t, tl, tr, br, bl
+const KF = [[11.9,0,0,1280,0,1280,720,0,720],[12.0,24,13,1249,13,1250,716,25,719],[12.083,39,20,1233,22,1234,707,40,710],[12.167,56,29,1215,32,1216,697,57,701],[12.25,74,38,1195,42,1196,685,75,691],[12.333,93,49,1173,54,1174,674,94,680],[12.417,112,60,1149,65,1151,662,114,670],[12.5,131,70,1127,78,1128,650,132,659],[12.583,150,81,1103,90,1103,637,151,648],[12.667,168,93,1079,103,1080,624,170,636],[12.75,187,103,1054,115,1054,612,188,625],[12.833,205,115,1030,128,1030,600,207,614],[12.917,224,126,1006,140,1007,588,226,603],[13.0,245,135,984,153,985,576,246,593],[13.083,266,145,962,164,964,564,267,583],[13.167,304,163,930,185,930,546,305,566],[13.25,333,176,908,199,908,534,333,555],[13.333,364,191,887,214,887,508,366,544],[13.5,435,221,844,243,844,483,436,527],[13.583,471,234,823,256,824,475,473,520],[13.833,589,259,768,278,753,473,587,493]];
+const T0 = 10.2, T1 = 19.9, P1 = .8;
+function quadAt(t) {
+  if (t <= KF[0][0]) return null;
+  let k = KF.length - 1; for (let i = 1; i < KF.length; i++) if (t < KF[i][0]) { k = i; break; }
+  if (t >= KF[KF.length - 1][0]) return KF[KF.length - 1].slice(1);
+  const a = KF[k - 1], b = KF[k], f = (t - a[0]) / (b[0] - a[0]);
+  return a.slice(1).map((x, i) => lerp(x, b[i + 1], f));
+}
+// unit square -> quad (Heckbert)
+function sq2q(q) {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h];
+}
+const apply = (m, u, w) => { const d = m[6] * u + m[7] * w + 1; return [(m[0] * u + m[1] * w + m[2]) / d, (m[3] * u + m[4] * w + m[5]) / d]; };
+function pin(q) {
+  const W = hui.offsetWidth, H = hui.offsetHeight, s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) / 2, oy = (H - 720 * s) / 2;
+  const mv = sq2q(q);
+  const pts = [[0, 0], [W, 0], [W, H], [0, H]].flatMap(([X, Y]) => { const [x, y] = apply(mv, (X - ox) / s / 1280, (Y - oy) / s / 720); return [ox + x * s, oy + y * s]; });
+  const m = sq2q(pts);
+  return `matrix3d(${m[0] / W},${m[3] / W},0,${m[6] / W},${m[1] / H},${m[4] / H},0,${m[7] / H},0,0,1,0,${m[2]},${m[5]},0,1)`;
+}
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+let tCur = 0, scrubbing = false;
+function heroFrame() {
+  if (!v.duration || reduce) return;
+  if (cap()) { if (Math.abs(v.currentTime - 3) > .05) v.currentTime = 3; hui.style.transform = ''; return; }
+  const span = hs.offsetHeight - innerHeight, p = span > 0 ? clamp(-hs.getBoundingClientRect().top / span) : 0;
+  if (!scrubbing && (p > .002 || v.currentTime >= T0)) { scrubbing = true; v.pause(); tCur = v.currentTime; }
+  if (!scrubbing && driven) { const t = (performance.now() / 1000) % T0; if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; }
+  if (scrubbing) {
+    const tgt = T0 + clamp(p / P1) * (T1 - T0);
+    tCur = driven ? tgt : lerp(tCur, Math.max(tgt, Math.min(tCur, T0)), .14);
+    if (Math.abs(v.currentTime - tCur) > .03) v.currentTime = tCur;
+  }
+  const t = scrubbing ? tCur : v.currentTime;
+  cue.classList.toggle('on', scrubbing && p < .01);
+  const q = quadAt(t);
+  hui.style.transform = q ? pin(q) : '';
+  const uo = 1 - smooth(13.55, 13.95, t); hui.style.opacity = uo.toFixed(3); hui.style.visibility = uo < .01 ? 'hidden' : '';
+  const mo = smooth(12.75, 13.2, t); mini.style.opacity = mo.toFixed(3); heroIn.style.opacity = (1 - smooth(12.7, 13.05, t)).toFixed(3);
+  const f = clamp((p - P1) / (1 - P1));
+  v.style.transform = f > 0 ? `scale(${(1 + f * f * 1.8).toFixed(4)})` : '';
+  v.style.opacity = (1 - smooth(.3, .95, f)).toFixed(3);
+  after.style.opacity = smooth(.45, 1, f).toFixed(3);
+  top.classList.toggle('on-film', p < P1 + .1 && hs.getBoundingClientRect().bottom > 60);
+}
+function frame() {
+  requestAnimationFrame(frame);
+  heroFrame();
+  const tgt = cap() ? 2 : target;
+  const prev = fSm;
+  fSm = reduce || cap() ? tgt : (dragging ? lerp(fSm, tgt, .35) : lerp(fSm, tgt, .075));
+  walk += Math.abs(fSm - prev) * 9;
+  const tide = tideAt(fSm);
+  root.style.setProperty('--tide', tide); document.body.style.backgroundColor = tide;
+  const r = runway.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const mobile = innerWidth < 900, moving = Math.min(1, Math.abs(tgt - fSm) * 3);
+  MODELS.forEach((m, i) => {
+    const d = i - fSm;
+    if (d < -1.2 || d > 4.4) { m.style.opacity = 0; m.style.visibility = 'hidden'; return; }
+    m.style.visibility = 'visible';
+    let x, z, op, blur;
+    if (d >= 0) { x = d * (mobile ? 46 : 170) + Math.min(1, d) * (mobile ? 14 : 60); z = -d * 640; op = clamp(1 - d * .18) * clamp((4.4 - d) / .6); blur = Math.min(d, 3) * 1.7; }
+    else { x = d * (mobile ? 260 : 620); z = -d * 260; op = clamp(1 + d * 1.25); blur = -d * 3; }
+    const bob = reduce ? 0 : -Math.abs(Math.sin(walk + i * 1.7)) * 7 * moving;
+    m.style.transform = `translate3d(${x.toFixed(1)}px,${bob.toFixed(1)}px,${z.toFixed(1)}px)`;
+    m.style.opacity = op.toFixed(3); m.style.filter = blur > .1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    m.style.zIndex = String(100 - Math.round(d * 10));
+  });
+  shadow.style.opacity = (1 - Math.min(1, Math.abs(fSm - Math.round(fSm)) * 1.8)).toFixed(2);
+  TICKS.forEach((t, i) => t.style.setProperty('--f', clamp(fSm - i + 1).toFixed(3)));
+  const ci = clamp(Math.round(fSm), 0, N - 1); if (ci !== cur) setLook(ci);
+  if (!dragging && Math.abs(fSm - target) < .02 && synced !== target) {
+    synced = target;
+    if (!fromList && !overShop) { const g = GRPS[target], m = innerWidth < 900; shop.scrollTo(m ? { left: g.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' } : { top: g.offsetTop - 8, behavior: reduce ? 'auto' : 'smooth' }); }
+    fromList = false;
+  }
+}
+requestAnimationFrame(frame);
+
+// one day in Lisbon
+const DAY = [['e1', 'p up', '08:10', 'Alfama'], ['e2', 'l dn', '10:30', 'Príncipe Real'], ['e3', 'p', '12:40', 'Cascais'], ['e4', 'l up', '14:00', 'Comporta'], ['e5', 'p dn', '16:20', 'Cacilhas ferry'], ['e6', 'l up', '17:30', 'Sintra'], ['e7', 'p', '19:50', 'Belém'], ['e8', 'l dn', '22:40', 'By the Tejo']];
+const day = $('day'), track = $('track'), dt = $('dt'), dpl = $('dp'), dayPin = day.querySelector('.day-pin');
+track.innerHTML = DAY.map(([img, cls, time, place], i) => `<figure class="shot ${cls}" data-i="${i}" tabindex="0" role="button" aria-label="${time}, ${place}. See look ${i + 1}, ${LOOKS[i].name}"><div class="ph"><img src="img/${img}.jpg" alt="" loading="lazy"></div><figcaption><b class="num">${time}</b><span>${place}, look ${pad2(i + 1)}</span></figcaption></figure>`).join('');
+const SHOTS = [...track.querySelectorAll('.shot')];
+const toLook = i => { go(i); runway.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+SHOTS.forEach(sh => { sh.addEventListener('click', () => toLook(+sh.dataset.i)); sh.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toLook(+sh.dataset.i); } }); });
+const mins = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+let dist = 0;
+function sizeDay() { dist = Math.max(0, track.scrollWidth - innerWidth); day.style.height = `${dist + innerHeight}px`; }
+sizeDay(); addEventListener('resize', sizeDay); addEventListener('load', sizeDay);
+let dSm = 0, lastClock = '';
+function dayFrame() {
+  requestAnimationFrame(dayFrame);
+  const r = day.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const p = dist ? clamp(-r.top / dist) : 0;
+  dSm = reduce || cap() ? p : lerp(dSm, p, .12);
+  track.style.transform = `translate3d(${(-dSm * dist).toFixed(1)}px,0,0)`;
+  const vw = innerWidth;
+  SHOTS.forEach(sh => { const b = sh.getBoundingClientRect(); const c = (b.left + b.width / 2) / vw - .5; sh.firstChild.firstChild.style.transform = `translate3d(${(-c * 7).toFixed(2)}%,0,0)`; });
+  const f = dSm * (DAY.length - 1), i = Math.floor(f), k = f - i, a = DAY[i], b = DAY[Math.min(DAY.length - 1, i + 1)];
+  const m = Math.round(lerp(mins(a[2]), mins(b[2]), k) / 5) * 5, clock = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  if (clock !== lastClock) { dt.textContent = clock; lastClock = clock; }
+  dpl.textContent = DAY[Math.round(f)][3];
+  dayPin.style.setProperty('--dayc', tideAt(f)); dayPin.style.setProperty('--dp', dSm.toFixed(3));
+}
+requestAnimationFrame(dayFrame);
+})();
+</script>
+</body>
+</html>
